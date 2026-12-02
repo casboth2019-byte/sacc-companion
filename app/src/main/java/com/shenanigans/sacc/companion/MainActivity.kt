@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -135,11 +136,11 @@ class MainActivity : FragmentActivity() {
 
         val tabs = listOf(
             "Home" to Icons.Default.Home,
-            "Approve" to Icons.Default.VerifiedUser,
-            "Agents" to Icons.Default.Build,
+            "A2" to Icons.Default.VerifiedUser,
+            "Tools" to Icons.Default.Build,
             "Scout" to Icons.Default.AutoAwesome,
             "Undo" to Icons.Default.History,
-            "Feed" to Icons.Default.Article
+            "Feed" to Icons.AutoMirrored.Filled.Article
         )
 
         Scaffold(
@@ -150,7 +151,7 @@ class MainActivity : FragmentActivity() {
                             selected = selectedTab == index,
                             onClick = { selectedTab = index },
                             icon = { Icon(icon, contentDescription = label) },
-                            label = { Text(label) }
+                            label = { Text(label, maxLines = 1, softWrap = false) }
                         )
                     }
                 }
