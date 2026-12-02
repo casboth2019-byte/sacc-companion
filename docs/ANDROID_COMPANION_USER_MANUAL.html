@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SACC Mobile Companion User Manual</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --card: #f4f4f9;
+            --accent: #007bff;
+            --border: #ddd;
+        }
+        [data-theme="dark"] {
+            --bg: #121212;
+            --text: #e0e0e0;
+            --card: #1e1e1e;
+            --border: #333;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            transition: background 0.2s, color 0.2s;
+        }
+        header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        button {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            background: transparent;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        button:hover { background: var(--accent); color: white; }
+        .container { max-width: 800px; margin: auto; padding: 2rem; }
+        h1, h2 { color: var(--accent); }
+        .card { background: var(--card); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid var(--border); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .tag { display: inline-block; padding: 0.2rem 0.5rem; background: var(--accent); color: white; border-radius: 4px; font-size: 0.8rem; margin-bottom: 1rem; }
+        @media print {
+            header, button { display: none; }
+            body { background: white; color: black; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <header>
+        <h1>SACC Companion Manual</h1>
+        <div>
+            <button onclick="toggleTheme()">🌓 Toggle Theme</button>
+            <button onclick="window.print()">🖨 Print</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section>
+            <span class="tag">Goal</span>
+            <h2>1. What SACC Companion Does</h2>
+            <div class="card">
+                <p>Think of this app as your remote control — not a replacement for your main PC. It lets you monitor and command your <strong>SACC Control Center</strong> from your pocket. It does <em>not</em> run Camera Intelligence locally; it sends signals to the heavy lifters (including your RTX 5070 VRAM worker node) and reports back.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Zero-Public-Internet Security</h2>
+            <div class="card">
+                <p>Your data never touches the public internet. Everything runs over <strong>Tailscale</strong> on a private 100.64.0.0/10 subnet with full <strong>HTTPS</strong> encryption.</p>
+                <ul>
+                    <li><strong>Hardware Keys:</strong> Your identity is locked in the <strong>Android Keystore</strong> (not a simple file), and approvals use <strong>BiometricPrompt</strong> for your face or thumb.</li>
+                    <li><strong>60-Second Pairing:</strong> Scan the QR code on your main center to link devices instantly.</li>
+                    <li><strong>Panic Kill Switch:</strong> One tap severs the link and clears local session keys immediately.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Tour of the 6 Screens</h2>
+            <div class="grid">
+                <div class="card"><strong>Home Vitality</strong><br>Live pulse of the main center.</div>
+                <div class="card"><strong>A2 Approvals</strong><br>Biometric-backed "Yes" for actions.</div>
+                <div class="card"><strong>37-Worker Launcher</strong><br>Queue commands to the GPU fleet.</div>
+                <div class="card"><strong>HF Scout Review</strong><br>Twice-weekly scout & prompt review.</div>
+                <div class="card"><strong>Undo Vault</strong><br>A 14-day rolling history for reversals.</div>
+                <div class="card"><strong>Plain-English Feed</strong><br>The daily brief and readable logs.</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Common Questions & Easy Fixes</h2>
+            <div class="card">
+                <p><strong>Why is the Kill Switch red?</strong> That is <em>Standby Mode</em> — the link is paused but the keys are safe. Tap again to resume.</p>
+                <p><strong>What is the Biometric Prompt?</strong> Your phone is asking for your fingerprint/face via Android Keystore. If it fails, retry once or use the manual override.</p>
+                <p><strong>When do commands send?</strong> The app uses an <em>Offline Queue</em>; if your Tailscale connection blips, it holds the command and retries automatically — no lost signals.</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const current = body.getAttribute('data-theme');
+            body.setAttribute('data-theme', current === 'light' ? 'dark' : 'light');
+        }
+    </script>
+</body>
+</html>
